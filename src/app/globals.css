@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+
+  --color-primary-blue: #2B6EF3;
+  --color-primary-dark: #1F2632;
+  --color-primary-purple: #673AE4;
+  --color-accent-orange: #F76F4E;
+  --color-deep-blue: #1A4393;
+
+  --color-heading: #000000;
+  --color-body: #0F172A;
+  --color-muted: rgba(31, 38, 50, 0.5);
+  --color-light: #A6A6A6;
+
+  --color-bg-dark: #0F172A;
+  --color-bg-footer: #1F2632;
+  --color-bg-hero-start: #EBF2FE;
+
+  --radius-card: 16px;
+  --radius-btn: 7px;
+  --radius-badge: 20px;
+}
+
+/* ---- Base ---- */
+body {
+  background: #ffffff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+/* ---- Gradient text utility ---- */
+.gradient-text {
+  background: linear-gradient(90deg, #2B6EF3, #9752F8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Glassmorphism ---- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Marquee (testimonials) ---- */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Dotted line ---- */
+.dotted-line {
+  border-left: 2px dashed rgba(43, 110, 243, 0.3);
+}
+
+/* ---- Smooth scrolling ---- */
+html {
+  scroll-behavior: smooth;
+}
