@@ -7,6 +7,34 @@ import Button from "./ui/Button";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSending(true);
+    setError(false);
+
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/contact@unytrade.fr", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData,
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <SectionWrapper id="devis" className="bg-[rgba(13,62,126,0.04)]">
@@ -48,16 +76,17 @@ export default function ContactForm() {
             </div>
           ) : (
             <form
-              action="https://formsubmit.co/contact@unytrade.fr"
-              method="POST"
-              onSubmit={() => {
-                setTimeout(() => setSubmitted(true), 100);
-              }}
+              onSubmit={handleSubmit}
               className="glass-card p-8 md:p-10 space-y-6"
             >
               <input type="hidden" name="_subject" value="Nouvelle demande partenaire — Unytrade" />
               <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_next" value="" />
+
+              {error && (
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-[7px] text-sm">
+                  Une erreur est survenue. Veuillez réessayer ou nous contacter directement à contact@unytrade.fr
+                </div>
+              )}
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-heading mb-2">
@@ -151,8 +180,9 @@ export default function ContactForm() {
                   variant="dark"
                   type="submit"
                   className="w-full justify-center"
+                  disabled={sending}
                 >
-                  Envoyer ma demande
+                  {sending ? "Envoi en cours..." : "Envoyer ma demande"}
                 </Button>
               </div>
 
